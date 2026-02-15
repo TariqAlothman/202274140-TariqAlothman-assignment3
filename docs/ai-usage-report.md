@@ -1,0 +1,1 @@
+For AI usage, I used Codex to help me with this assignment. I asked it to generate a generic code then tried to work it out myself with asking it some help like how to do something. I did not want it to be the creative side but to make it easier on me to do the stuff.
