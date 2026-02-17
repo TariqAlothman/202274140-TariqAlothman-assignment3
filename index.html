@@ -1,3 +1,13 @@
+
+
+
+
+
+
+<!-- DO LINKS THAT POINT TO DIFFERENT SECTIONS OF THE PAGE -->
+
+
+
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -18,9 +28,16 @@
             <img id="theme-icon" src="assets/images/night-mode.png" alt="Enable dark mode">
         </button>
     </header>
-
+    
     <main>
-        <section>
+        <nav class="nav-links">
+        <a href="#AboutMe">About Me</a>
+        <a href="#Skills">Skills</a>
+        <a href="#Projects">Projects</a>
+        <a href="#Education">Education</a>
+        <a href="#Contact">Contact</a>
+        </nav>
+        <section id="AboutMe">
             <h2>About Me</h2>
             <p>
                 Software Engineering student passionate about game development and web experiences.
@@ -29,7 +46,7 @@
             </p>
         </section>
 
-        <section>
+        <section id="Skills">
             <h2>Skills</h2>
             <ul>
                 <li>
@@ -51,7 +68,7 @@
             </ul>
         </section>
 
-        <section>
+        <section id="Projects">
             <h2>Projects</h2>
             <article>
                 <h3>Portfolio Page</h3>
@@ -64,7 +81,7 @@
             </article>
         </section>
 
-        <section>
+        <section id="Education">
             <h2>Education</h2>
             <p>KFUPM B.Sc. in Software Engineering (in progress)</p>
             <h3>Courses:</h3>
@@ -74,7 +91,7 @@
             </ul>
         </section>
 
-        <section>
+        <section id="Contact">
             <h2>Contact</h2>
             <form class="contact-form" action="#" method="post">
                 <label for="name">Name</label>

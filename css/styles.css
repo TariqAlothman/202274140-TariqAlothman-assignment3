@@ -19,7 +19,13 @@ body.dark-mode {
 * {
     box-sizing: border-box;
 }
-
+a {
+    color: red;
+    background-color: transparent;
+    font-weight: bold;
+    position: relative;
+    
+}
 body {
     margin: 0;
     font-family: "Georgia", "Times New Roman", serif;
@@ -34,6 +40,11 @@ main,
 footer {
     width: min(920px, 92%);
     margin: 0 auto;
+}
+
+.nav-links {
+  display: flex;
+  gap: 16px;
 }
 
 header {
@@ -114,11 +125,11 @@ p {
     margin: 0 0 0.7rem;
 }
 
-a {
+/* a {
     color: var(--accent);
     text-decoration: none;
     font-weight: 600;
-}
+} */
 
 a:hover {
     text-decoration: underline;
