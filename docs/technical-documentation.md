@@ -2,161 +2,191 @@
 
 ## 1. Project Overview
 
-This project is a personal portfolio webpage created as part of the SWE363 assignment. The website is designed as a one-page layout that presents personal information, technical skills, projects, education, and a contact form.
+This project is a personal portfolio website developed for SWE363 Assignment 3. It builds on the earlier portfolio assignments by adding advanced front-end functionality such as API integration, more complex JavaScript logic, saved application state, and client-side validation.
 
-The implementation uses only HTML, CSS, and JavaScript. The main idea behind the project was to build a clean static website with a small amount of interactivity while keeping the code easy to understand and organize.
+The project uses plain HTML, CSS, and JavaScript without external frameworks. The goal is to demonstrate stronger programming skills while keeping the structure simple and easy to understand.
 
-## 2. Objectives
+## 2. Main Objectives
 
 The main objectives of this project were:
 
-- build a complete portfolio page using semantic HTML
-- style the page using custom CSS
-- add a simple interactive feature with JavaScript
-- organize files in a clear structure
-- practice front-end development without relying on external frameworks
+- create a more dynamic portfolio website
+- integrate at least one external API
+- add more advanced logic using conditions and multiple steps
+- manage state using browser storage
+- improve user interaction with validation and feedback
+- document the implementation clearly
 
 ## 3. File Organization
 
-The project is divided into separate folders based on purpose:
+The project is divided into separate files and folders:
 
 - `index.html` contains the page structure and content
-- `css/styles.css` contains the visual design and responsive rules
-- `js/script.js` contains the interactive behavior
-- `assets/images/` stores the icons used for the theme toggle
-- `docs/` stores supporting project documentation
+- `css/styles.css` contains styling, layout rules, and responsive design
+- `js/script.js` contains all interactive behavior
+- `assets/images/` stores theme toggle icons
+- `docs/technical-documentation.md` explains the technical implementation
+- `docs/ai-usage-report.md` explains how AI tools were used
 
-This separation makes the project easier to maintain because content, styling, behavior, and documentation are not mixed together.
+This separation keeps the code organized and easier to maintain.
 
 ## 4. HTML Structure
 
-The page is built around a simple one-page portfolio format.
+The page is designed as a one-page portfolio with semantic sections:
 
-### Header
+- `About` includes a short introduction and three live stats
+- `Skills` lists technical and design-related strengths
+- `Projects` contains a filterable and sortable project explorer
+- `GitHub Projects` shows repositories fetched from the GitHub API
+- `Education` presents academic information
+- `Contact` contains a form with client-side validation
 
-The header contains:
+The page also includes:
 
-- the page title with the student name
-- a short academic description
-- location and email information
-- a button used to toggle between light and dark mode
-
-### Navigation
-
-A navigation block is included with anchor links that jump to the following sections:
-
-- About Me
-- Skills
-- Projects
-- Education
-- Contact
-
-This allows the user to move through the page quickly without leaving the current document.
-
-### Main Sections
-
-The main content is divided into semantic `section` elements:
-
-- `AboutMe` introduces personal interests and background
-- `Skills` lists technical and design-related skills
-- `Projects` highlights example work
-- `Education` shows academic information and courses
-- `Contact` contains a form with name, email, and message fields
-
-The project also uses an `article` element inside the Projects section to separate individual project entries.
-
-### Footer
-
-The footer contains a simple copyright line.
+- a header with personal information and theme toggle
+- a navigation bar with anchor links
+- a footer with a copyright line
 
 ## 5. CSS Design Approach
 
-The stylesheet uses CSS custom properties to manage colors. This makes it easier to switch between themes and keep the design consistent.
+The stylesheet uses CSS custom properties for colors and theme values. This makes it easier to support both light mode and dark mode.
 
-### Theme Variables
+### Theme Management
 
-The `:root` selector defines the default light theme values such as:
+- `:root` contains the default light theme values
+- `body.dark-mode` overrides the values for dark mode
+- the JavaScript toggles the `dark-mode` class on the `body`
 
-- background color
-- surface color
-- main text color
-- muted text color
-- accent color
-- border color
+### Layout
 
-The `.dark-mode` class on the `body` overrides these variables with darker values. Because the rest of the stylesheet depends on the variables, the theme changes without rewriting each component separately.
+The layout uses:
 
-### Layout and Typography
+- a centered content width
+- reusable `.panel` containers for sections
+- CSS grid for the hero area, project cards, controls, and skill cards
+- media queries to stack content on smaller screens
 
-The page uses:
+### Reusable Styles
 
-- a centered content width for the header, main area, and footer
-- a serif font stack for a more formal portfolio style
-- bordered content sections with rounded corners
-- spacing and line-height rules to improve readability
+The CSS includes reusable classes for:
 
-The navigation is displayed vertically using flexbox and fixed positioning.
+- project cards
+- stat cards
+- buttons
+- forms
+- section containers
 
-### Forms and Buttons
-
-The contact form is styled with:
-
-- consistent spacing between fields
-- visible borders and rounded corners
-- focus outlines for better usability
-- a styled submit button with hover and active states
-
-### Responsive Behavior
-
-Media queries are used to slightly adjust spacing and heading sizes on different screen widths. The project includes some responsiveness, although the layout could still be improved further for very small screens because the navigation remains fixed on the page.
+This approach reduces repeated styling and keeps the code cleaner.
 
 ## 6. JavaScript Functionality
 
-The JavaScript file contains two self-invoking functions.
+The JavaScript file contains multiple self-invoking functions, each responsible for a feature.
 
-### Theme Toggle
+### 6.1 Theme Toggle
 
-The first function handles dark mode behavior:
+The theme toggle:
 
-- it selects the toggle button and icon
-- it checks whether a saved theme exists in `localStorage`
-- it applies the `dark-mode` class if the saved theme is dark
-- it updates the icon and accessibility labels
-- it listens for button clicks and saves the selected mode
+- switches between light mode and dark mode
+- updates the icon and accessibility label
+- saves the theme in `localStorage`
 
-This allows the theme preference to stay the same even after refreshing the page.
+This allows the user preference to stay active after refreshing the page.
 
-### Contact Form Handling
+### 6.2 Visitor Preferences and State Management
 
-The second function handles the contact form on the client side:
+The visitor preferences feature allows the user to:
 
-- it selects the form
-- it creates a status message element dynamically
-- it prevents the default form submission
-- it shows a confirmation message
-- it clears the form fields
+- enter a display name
+- choose an experience level
+- save preferences in `localStorage`
 
-This part is only for front-end interaction and does not connect to any server or database.
+These values are used to:
 
-## 7. Design Decisions
+- update the greeting text
+- change the selected track label
+- affect which projects are shown in the project explorer
 
-Some key design decisions in this project were:
+### 6.3 Project Filtering and Sorting
 
-- using a one-page structure to keep the assignment simple and easy to navigate
-- using semantic HTML elements to improve readability and structure
-- adding dark mode because it is a practical and visible JavaScript feature
-- separating files by responsibility to keep the project organized
-- keeping the JavaScript minimal so the page remains mostly static and easy to follow
+The project explorer uses a hardcoded array of project objects. Each project includes:
 
-## 8. Current Limitations
+- title
+- category
+- level
+- year
+- description
 
-The project works for the assignment goals, but there are still some limitations:
+The interface supports:
 
-- the contact form does not send real messages
-- the navigation layout may need more work on smaller screens
-- there is no backend integration
-- project content is static and must be changed manually in the HTML
+- filtering by category
+- sorting by newest, oldest, or title
+- changing visible projects based on the selected experience level
+
+The logic works as follows:
+
+- `beginner` shows beginner projects only
+- `intermediate` shows beginner and intermediate projects
+- `advanced` allows all matching projects
+
+This demonstrates multi-step conditional logic.
+
+### 6.4 Session Timer
+
+A timer starts when the page loads and updates every second. It shows how long the visitor has been on the website in `MM:SS` format.
+
+This feature adds a small real-time behavior to the page.
+
+### 6.5 GitHub API Integration
+
+The website fetches public repositories from:
+
+`https://api.github.com/users/TariqAlothman/repos`
+
+The JavaScript then:
+
+- checks if the request was successful
+- converts the response to JSON
+- filters out forked repositories
+- sorts the repositories by most recent update
+- shows the first four repositories
+- displays a friendly message if the request fails
+
+This section demonstrates external API integration and error handling.
+
+### 6.6 Contact Form Validation
+
+The contact form uses front-end validation before showing a success message.
+
+The script checks:
+
+- name is not empty
+- email is not empty
+- email format is valid
+- message is not empty
+- message length is at least 10 characters
+
+If a rule fails, the page shows a specific message. If all checks pass, the form shows a success message and resets.
+
+## 7. Performance and Code Quality
+
+This project applies simple performance and quality improvements:
+
+- small local image assets are used for theme icons
+- CSS and JavaScript are separated into dedicated files
+- reusable classes reduce duplication
+- unnecessary frameworks and libraries are avoided
+- the layout is responsive and lightweight
+
+Because the project is static and small, performance remains good without complex optimization steps.
+
+## 8. Limitations
+
+The project still has some limitations:
+
+- the contact form does not send data to a backend
+- project data in the main Projects section is manually defined
+- the GitHub API section depends on network access and public repositories
 
 ## 9. Conclusion
 
-This assignment demonstrates the basics of front-end web development through a personal portfolio website. It combines semantic HTML, custom CSS styling, and small JavaScript interactions in a structured way. Even though the project is simple, it shows the main concepts of building a complete static webpage and organizing a small web project properly.
+This assignment demonstrates how a simple portfolio can be improved with more advanced front-end features. It combines semantic HTML, structured CSS, JavaScript logic, local state management, API integration, and validation in a clear and organized project.
