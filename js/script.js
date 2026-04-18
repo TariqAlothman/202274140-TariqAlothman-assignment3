@@ -1,38 +1,24 @@
 const portfolioProjects = [
     {
-        title: "Portfolio Page Refresh",
+        title: "Portfolio Website",
         category: "web",
         level: "beginner",
         year: 2026,
-        description: "A responsive personal site focused on semantic structure, theme persistence, and interactive sections."
+        description: "A personal portfolio website built with HTML, CSS, and JavaScript."
     },
     {
         title: "2D Browser Game",
         category: "game",
         level: "intermediate",
         year: 2025,
-        description: "A p5.js platformer experiment with movement, obstacles, and a lightweight gameplay loop."
+        description: "A simple p5.js game with player movement, obstacles, and basic gameplay logic."
     },
     {
         title: "Mobile UI Prototype",
         category: "design",
         level: "beginner",
         year: 2024,
-        description: "A mobile-first prototype exploring layout flow, screen transitions, and practical interface planning."
-    },
-    {
-        title: "JavaScript Interaction Lab",
-        category: "web",
-        level: "advanced",
-        year: 2026,
-        description: "A collection of DOM, state, and validation exercises used to practice multi-step front-end logic."
-    },
-    {
-        title: "Gameplay Mechanics Sandbox",
-        category: "game",
-        level: "advanced",
-        year: 2023,
-        description: "A small testbed for trying character movement ideas and balancing interaction rules."
+        description: "A mobile interface prototype focused on screen layout and user flow planning."
     }
 ];
 
@@ -219,6 +205,50 @@ const portfolioProjects = [
     renderProjects();
     updateTimer();
     window.setInterval(updateTimer, 1000);
+})();
+
+(function loadGitHubProjects() {
+    const status = document.getElementById("github-status");
+    const repoList = document.getElementById("github-repo-list");
+
+    if (!status || !repoList) {
+        return;
+    }
+
+    fetch("https://api.github.com/users/TariqAlothman/repos")
+        .then((response) => {
+            if (!response.ok) {
+                throw new Error("Could not load GitHub repositories.");
+            }
+
+            return response.json();
+        })
+        .then((repos) => {
+            const visibleRepos = repos
+                .filter((repo) => !repo.fork)
+                .sort((left, right) => new Date(right.updated_at) - new Date(left.updated_at))
+                .slice(0, 4);
+
+            if (visibleRepos.length === 0) {
+                status.textContent = "No public repositories were found.";
+                return;
+            }
+
+            repoList.innerHTML = visibleRepos.map((repo) => `
+                <article class="project-card">
+                    <h3>${repo.name}</h3>
+                    <p class="project-meta">${repo.description || "No description provided."}</p>
+                    <p class="project-meta">Language: ${repo.language || "Not specified"}</p>
+                    <p class="project-meta">Last updated: ${new Date(repo.updated_at).toLocaleDateString()}</p>
+                    <a href="${repo.html_url}" target="_blank" rel="noopener noreferrer">View Repository</a>
+                </article>
+            `).join("");
+
+            status.textContent = "GitHub repositories loaded successfully.";
+        })
+        .catch(() => {
+            status.textContent = "Unable to load GitHub repositories right now.";
+        });
 })();
 
 // Keep the original front-end-only contact confirmation until the validation upgrade is added.
