@@ -254,8 +254,11 @@ const portfolioProjects = [
 // Keep the original front-end-only contact confirmation until the validation upgrade is added.
 (function handleContactForm() {
     const form = document.querySelector(".contact-form");
+    const nameInput = document.getElementById("name");
+    const emailInput = document.getElementById("email");
+    const messageInput = document.getElementById("message");
 
-    if (!form) {
+    if (!form || !nameInput || !emailInput || !messageInput) {
         return;
     }
 
@@ -264,9 +267,41 @@ const portfolioProjects = [
     status.setAttribute("aria-live", "polite");
     form.appendChild(status);
 
+    const isValidEmail = (value) => /^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(value);
+
     form.addEventListener("submit", (event) => {
         event.preventDefault();
-        status.textContent = "Thanks. Your message is recorded on the front end for now.";
+
+        const name = nameInput.value.trim();
+        const email = emailInput.value.trim();
+        const message = messageInput.value.trim();
+
+        if (!name) {
+            status.textContent = "Please enter your name.";
+            return;
+        }
+
+        if (!email) {
+            status.textContent = "Please enter your email address.";
+            return;
+        }
+
+        if (!isValidEmail(email)) {
+            status.textContent = "Please enter a valid email address.";
+            return;
+        }
+
+        if (!message) {
+            status.textContent = "Please enter a message.";
+            return;
+        }
+
+        if (message.length < 10) {
+            status.textContent = "Message should be at least 10 characters long.";
+            return;
+        }
+
+        status.textContent = "Thanks. Your message passed validation and was submitted on the front end.";
         form.reset();
     });
 })();
