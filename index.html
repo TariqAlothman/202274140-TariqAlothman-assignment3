@@ -7,80 +7,148 @@
     <link rel="stylesheet" href="css/styles.css">
 </head>
 <body>
-    <header>
-        <h1>Tariq Alothman</h1>
-        <p>Senior Software Engineer Student | 3.5 GPA</p>
-        <p>
-            <strong>Location:</strong> Dhahran, Saudi Arabia
-            | <strong>Email:</strong> talothman45@gmail.com
-        </p>
+    <header class="site-header panel">
+        <div class="brand-block">
+            <h1>Tariq Alothman</h1>
+            <p class="lead">Software Engineering student interested in web development, game development, and interactive user experiences.</p>
+            <p class="meta-line">
+                <strong>Location:</strong> Dhahran, Saudi Arabia
+                <span aria-hidden="true">|</span>
+                <strong>Email:</strong> talothman45@gmail.com
+            </p>
+        </div>
+
         <button id="theme-toggle" type="button" aria-label="Toggle dark mode">
             <img id="theme-icon" src="assets/images/night-mode.png" alt="Enable dark mode">
         </button>
     </header>
-    <nav class="nav-links">
-            <a class="tab" href="#AboutMe">About Me</a>
-            <a class="tab" href="#Skills">Skills</a>
-            <a class="tab" href="#Projects">Projects</a>
-            <a class="tab" href="#Education">Education</a>
-            <a class="tab" href="#Contact">Contact</a>
-        </nav>
+
+    <nav class="nav-links" aria-label="Primary">
+        <a href="#about">About</a>
+        <a href="#skills">Skills</a>
+        <a href="#projects">Projects</a>
+        <a href="#education">Education</a>
+        <a href="#contact">Contact</a>
+    </nav>
+
     <main>
-        <section id="AboutMe">
-            <h2>About Me</h2>
-            <p>
-                Software Engineering student passionate about game development and web experiences.
-                Built a 2D game using p5.js, currently learning Godot,
-                experienced in mobile UI prototyping, and interested in cybersecurity.
-            </p>
+        <section id="about" class="hero-grid">
+            <article class="panel hero-copy">
+                <h2>About Me</h2>
+                <p>
+                    I enjoy building simple projects that mix creativity with programming. I have worked on
+                    browser-based games, small web interfaces, and UI ideas, and I am continuing to improve my
+                    JavaScript and front-end development skills.
+                </p>
+                <div class="quick-stats">
+                    <div class="stat-card">
+                        <span class="stat-label">Time on site</span>
+                        <strong id="visit-timer">00:00</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Visible projects</span>
+                        <strong id="project-count">0</strong>
+                    </div>
+                    <div class="stat-card">
+                        <span class="stat-label">Current track</span>
+                        <strong id="selected-track-label">Beginner</strong>
+                    </div>
+                </div>
+            </article>
+
+            <aside class="panel visitor-panel">
+                <h2>Visitor Preferences</h2>
+                <p id="visitor-greeting">Save your name and preferred project level. The page will remember your choice.</p>
+
+                <form id="visitor-form" class="stacked-form">
+                    <label for="visitor-name">Your name</label>
+                    <input id="visitor-name" name="visitorName" type="text" maxlength="30" placeholder="Enter a display name">
+
+                    <label for="experience-level">Experience level</label>
+                    <select id="experience-level" name="experienceLevel">
+                        <option value="beginner">Beginner</option>
+                        <option value="intermediate">Intermediate</option>
+                        <option value="advanced">Advanced</option>
+                    </select>
+
+                    <div class="button-row">
+                        <button type="submit">Save</button>
+                        <button id="clear-visitor-state" type="button" class="button-secondary">Clear</button>
+                    </div>
+                </form>
+
+                <p id="visitor-status" class="inline-status" aria-live="polite"></p>
+            </aside>
         </section>
 
-        <section id="Skills">
+        <section id="skills" class="panel">
             <h2>Skills</h2>
-            <ul>
-                <li>
-                    <strong>2D Game Development</strong>
-                    <p>p5.js, Godot (Learning), Gameplay Mechanics</p>
-                </li>
-                <li>
-                    <strong>Prototyping & Design</strong>
-                    <p>Mobile UI Prototyping, Canvas Layouts, Screen Flow Planning</p>
-                </li>
-                <li>
-                    <strong>Basic Web Development</strong>
-                    <p>HTML, CSS, JavaScript, Responsive Design, DOM Manipulation</p>
-                </li>
-                <li>
-                    <strong>Tools</strong>
-                    <p>Git, GitHub, VS Code</p>
-                </li>
-            </ul>
+            <div class="skill-grid">
+                <article class="skill-card">
+                    <h3>Front-End Development</h3>
+                    <p>HTML, CSS, JavaScript, responsive layouts, DOM interaction, and local state management.</p>
+                </article>
+                <article class="skill-card">
+                    <h3>Game Development</h3>
+                    <p>p5.js gameplay logic, prototyping mechanics, and learning Godot workflows.</p>
+                </article>
+                <article class="skill-card">
+                    <h3>Design and Planning</h3>
+                    <p>Interface structure, screen flow planning, and improving usability through iteration.</p>
+                </article>
+                <article class="skill-card">
+                    <h3>Tools</h3>
+                    <p>Git, GitHub, VS Code, debugging in the browser, and writing maintainable assignment code.</p>
+                </article>
+            </div>
         </section>
 
-        <section id="Projects">
-            <h2>Projects</h2>
-            <article>
-                <h3>Portfolio Page</h3>
-                <p>A clean, one-page site introducing who I am and what I can do.</p>
-            </article>
-            <article>
-                <h3>2D Browser Game - p5.js</h3>
-                <p>A simple 2D platformer game using p5.js</p>
-                <a href="https://editor.p5js.org/AliveHei/full/XvUO_kEIe">The game</a>
-            </article>
+        <section id="projects" class="panel">
+            <div class="section-heading">
+                <div>
+                    <h2>Projects</h2>
+                    <p>Use the controls below to filter and sort the projects.</p>
+                </div>
+                <p id="track-message" class="track-message">
+                    Beginner mode highlights the most approachable projects first.
+                </p>
+            </div>
+
+            <div class="control-grid" aria-label="Project controls">
+                <label>
+                    Category
+                    <select id="project-filter">
+                        <option value="all">All projects</option>
+                        <option value="web">Web</option>
+                        <option value="game">Game</option>
+                        <option value="design">Design</option>
+                    </select>
+                </label>
+
+                <label>
+                    Sort by
+                    <select id="project-sort">
+                        <option value="newest">Newest first</option>
+                        <option value="oldest">Oldest first</option>
+                        <option value="title">Title</option>
+                    </select>
+                </label>
+            </div>
+
+            <div id="project-list" class="project-grid" aria-live="polite"></div>
         </section>
 
-        <section id="Education">
+        <section id="education" class="panel">
             <h2>Education</h2>
-            <p>KFUPM B.Sc. in Software Engineering (in progress)</p>
-            <h3>Courses:</h3>
-            <ul>
+            <p>KFUPM B.Sc. in Software Engineering, currently in progress with a 3.5 GPA.</p>
+            <ul class="detail-list">
                 <li>2019 Mawhiba Cybersecurity course</li>
-                <li>2022 2D Game Development</li>
+                <li>2022 2D Game Development training</li>
+                <li>Ongoing practice in web interfaces and interactive JavaScript projects</li>
             </ul>
         </section>
 
-        <section id="Contact">
+        <section id="contact" class="panel">
             <h2>Contact</h2>
             <form class="contact-form" action="#" method="post">
                 <label for="name">Name</label>
@@ -97,9 +165,10 @@
         </section>
     </main>
 
-    <footer>
+    <footer class="site-footer">
         <p>&copy; 2026 Tariq Alothman. All rights reserved.</p>
     </footer>
+
     <script src="js/script.js"></script>
 </body>
 </html>
